@@ -141,7 +141,7 @@ y += 10
 
 # ---------- world in brief (one-liners) ----------
 d.text((M, y), "WORLD IN BRIEF", font=font(SANS_B, 15), fill=RED)
-y += 21
+y += 24
 briefs = [
     "Denmark and France sign a nuclear deterrence pact.",
     "Gaza storms flood 20,000 tents; a stabilisation force may deploy in 60 days.",
@@ -152,7 +152,9 @@ briefs = [
     "Spotify Wrapped: Bad Bunny tops the chart a record fifth time.",
 ]
 for b in briefs:
-    y = para(M + 14, y, "•  " + b, font(SANS, 15), W - 2 * M - 14, 20)
+    # 16pt / 24 leading: the briefs fill the page down to the footer instead
+    # of leaving a blank band, and read better at small sizes.
+    y = para(M + 14, y, "•  " + b, font(SANS, 16), W - 2 * M - 14, 24)
     if y > H - 34:
         break
 y += 4
